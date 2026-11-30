@@ -393,6 +393,15 @@
       .sidecard {
         margin-bottom: 18px;
       }
+      .linux-command {
+        margin: 8px 0 12px;
+        padding: 10px;
+        overflow-x: auto;
+        border-radius: 8px;
+        background: #f3f5f1;
+        color: #323b34;
+        font: 11px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+      }
       .pill {
         display: inline-flex;
         border-radius: 20px;
@@ -596,6 +605,24 @@
           </div>
         </section>
         <aside>
+          <section class="card sidecard linux-help" id="linux-help" hidden>
+            <h2>Linux Serial Access</h2>
+            <p class="compat">
+              On Ubuntu, your user usually needs permission to access serial
+              ports. Add your account to the <code>dialout</code> group:
+            </p>
+            <pre class="linux-command"><code>sudo usermod -aG dialout "$USER"</code></pre>
+            <p class="compat">
+              Sign out of your desktop session and back in for the change to
+              take effect. Other Linux distributions may use a different group.
+            </p>
+            <div class="divider"></div>
+            <p class="compat">
+              Tested on Ubuntu with Google Chrome installed from its
+              <code>.deb</code> package. Snap and Flatpak browsers may restrict
+              serial-device access; those setups have not been verified.
+            </p>
+          </section>
           <section class="card sidecard">
             <h2>Before You Flash</h2>
             <p class="compat">
@@ -652,6 +679,11 @@
     <script src="avr-stk500v2.js"></script>
     <script>
       const $ = (id) => document.getElementById(id);
+      const browserPlatform =
+        navigator.userAgentData?.platform || navigator.platform || "";
+      if (/linux/i.test(browserPlatform)) {
+        $("linux-help").hidden = false;
+      }
       let file = null,
         port = null,
         transport = null,
@@ -674,6 +706,11 @@
         $("state").textContent = msg;
         $("state").dataset.kind = kind;
       };
+      function disconnectedPortMessage() {
+        if (navigator.serial) return "No device connected";
+        if (!window.isSecureContext) return "Web Serial requires HTTPS or localhost";
+        return "Web Serial unavailable — use Chrome or Chromium";
+      }
       const log = (msg) => {
         const el = $("log");
         const lines = (el.textContent + msg + "\n").split("\n");
@@ -816,6 +853,22 @@
         setDTR(value) {
           return this.device.setSignals({ dataTerminalReady: value });
         }
+        async prepareForReset() {
+          // Stop the outstanding USB read before BOSSA resets the SAM3X.
+          // On Linux the device disappears immediately when the CPU resets;
+          // canceling the reader first avoids tearing down an active read
+          // while Chromium is processing that USB disconnect.
+          if (this.reader) {
+            try {
+              await this.reader.cancel();
+            } catch (e) {}
+            try {
+              this.reader.releaseLock();
+            } catch (e) {}
+            this.reader = null;
+            this.pendingRead = null;
+          }
+        }
         getInfo() {
           return this.device.getInfo();
         }
@@ -847,7 +900,7 @@
           chipValidated = false;
           programmerKind = null;
           bootloaderSelectionRequired = false;
-          $("portstatus").textContent = "No device connected";
+          $("portstatus").textContent = disconnectedPortMessage();
           $("connect").textContent = "Connect to printer";
           $("connect").onclick = connectHandler;
         }
@@ -946,8 +999,7 @@
       $("ack").addEventListener("change", update);
       if (!("serial" in navigator)) {
         $("connect").disabled = true;
-        $("portstatus").textContent =
-          "Web Serial unavailable — use Chromium over HTTPS or localhost";
+        $("portstatus").textContent = disconnectedPortMessage();
       }
       async function disconnect() {
         busy = true;
@@ -959,7 +1011,7 @@
           chipValidated = false;
           programmerKind = null;
           bootloaderSelectionRequired = false;
-          $("portstatus").textContent = "No device connected";
+          $("portstatus").textContent = disconnectedPortMessage();
           $("connect").textContent = "Connect to printer";
           $("connect").onclick = connectHandler;
           say("Disconnected.");
@@ -1014,7 +1066,7 @@
             bootloaderSelectionRequired = true;
             port = transport = programmer = null;
             chipValidated = false;
-            $("portstatus").textContent = "Printer restarted; bootloader ready";
+            $("portstatus").textContent = "Printer restarted; bootloader ready; proceed to step 3.";
             say(
               "Printer restarted. Confirm the firmware in step 3, then select its bootloader port.",
               "success",

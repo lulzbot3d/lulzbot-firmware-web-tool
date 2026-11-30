@@ -150,6 +150,9 @@
     async reset() {
       const chip_id = await this.chipId();
       if (chip_id == 0x285e0a60) {
+        if (this.serial.prepareForReset) {
+          await this.serial.prepareForReset();
+        }
         await this.writeWord(0x400e1a00, 0xa500000d);
       } else {
         console.log("...Reset is not supported for this CPU");
