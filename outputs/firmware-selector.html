@@ -585,44 +585,47 @@
         resultElement.append(details);
 
         const fileName = firmware.file.split("/").pop();
-        const firmwareUrl = new URL("./firmware/" + encodeURIComponent(fileName), location.href);
+        const firmwareUrl = new URL(
+          firmware.file,
+          catalog.source.firmwareBaseUrl,
+        );
         const firmwareActions = document.createElement("div");
         firmwareActions.className = "firmware-actions";
 
-        const downloadLink = document.createElement("a");
-        downloadLink.className = "download-firmware";
-        downloadLink.href = firmwareUrl.href;
-        downloadLink.download = fileName;
-        downloadLink.textContent = "Download firmware";
-
-        if (selectionMode && window.opener && !window.opener.closed) {
-          const chooseButton = document.createElement("button");
-          chooseButton.className = "choose-firmware";
-          chooseButton.type = "button";
-          chooseButton.textContent = "Use this firmware";
-          chooseButton.addEventListener("click", () => {
-            window.opener.postMessage({
-              type: "lulzbot-firmware-selection",
-              firmwareId: firmware.id,
-              fileName,
-              url: firmwareUrl.href,
-            }, location.origin);
-            chooseButton.disabled = true;
-            chooseButton.textContent = "Returning selection…";
-            window.setTimeout(() => window.close(), 200);
-          });
-          firmwareActions.append(chooseButton);
-        }
-        firmwareActions.append(downloadLink);
-
-        if (firmware.presentInCuraInstall === false) {
+        if (firmware.availableOnFirmwareServer === false) {
           resultElement.append(textElement(
             "p",
-            "This firmware file was not found in the local Cura LE installation.",
+            "This firmware file is not currently available on firmware.lulzbot.com.",
             "notice warning",
           ));
+        } else {
+          const downloadLink = document.createElement("a");
+          downloadLink.className = "download-firmware";
+          downloadLink.href = firmwareUrl.href;
+          downloadLink.download = fileName;
+          downloadLink.textContent = "Download firmware";
+
+          if (selectionMode && window.opener && !window.opener.closed) {
+            const chooseButton = document.createElement("button");
+            chooseButton.className = "choose-firmware";
+            chooseButton.type = "button";
+            chooseButton.textContent = "Use this firmware";
+            chooseButton.addEventListener("click", () => {
+              window.opener.postMessage({
+                type: "lulzbot-firmware-selection",
+                firmwareId: firmware.id,
+                fileName,
+                url: firmwareUrl.href,
+              }, location.origin);
+              chooseButton.disabled = true;
+              chooseButton.textContent = "Returning selection…";
+              window.setTimeout(() => window.close(), 200);
+            });
+            firmwareActions.append(chooseButton);
+          }
+          firmwareActions.append(downloadLink);
         }
-        resultElement.append(firmwareActions);
+        if (firmwareActions.childElementCount) resultElement.append(firmwareActions);
         setStep("#options-step", "complete");
       }
 

@@ -20,9 +20,13 @@ In Step 1, either:
 - Select **Find firmware by printer and options** to open the firmware selector. Download a match with **Download firmware**, or choose **Use this firmware** to return it to the flasher; or
 - Select **Choose a local file on this PC** to use a `.bin` or `.hex` file from your computer.
 
-Catalog selection is currently for local testing. The selector reads configuration data from `firmware-configurations.json` and loads the selected firmware by filename from `outputs/firmware/`. That folder is ignored by Git and must be populated locally. The firmware lookup and download from `firmware.lulzbot.com` are not connected yet. If the selected filename is not present in the local folder, the flasher reports that it could not load it.
+The selector reads configuration data from `firmware-configurations.json`. Catalog firmware is downloaded from the paths listed on `firmware.lulzbot.com`; the selected image is loaded into the browser before flashing. The local file picker remains available for `.bin` and `.hex` images stored on the user's computer.
 
-The catalog is based on Cura LE 4.13 mappings, plus the supplied PlatformIO build environment list. Active build entries appear first, followed by legacy firmware entries. Some inferred filenames and configurations may not have matching files in the local test folder.
+If the web app is hosted on a different domain from `firmware.lulzbot.com`, the firmware host must allow cross-origin requests from the app so the browser can load image bytes for flashing.
+
+For local development, if the browser blocks that remote request, the flasher falls back to a same-name image in the optional `outputs/firmware/` folder and labels it as a local test copy.
+
+The catalog is based on Cura LE 4.13 mappings, plus the supplied PlatformIO build environment list. Active build entries appear first, followed by legacy firmware entries. Three catalog filenames were not present in the live firmware directory when it was checked; those entries are marked unavailable and cannot be downloaded from the selector yet.
 
 ## Flashing workflow
 
@@ -39,6 +43,6 @@ The flasher checks the controller before enabling firmware writes. Keep the prin
 - `outputs/firmware-configurations.json` — firmware catalog and compatibility mappings
 - `outputs/bossa-bundle.js` — browser BOSSA implementation
 - `outputs/avr-stk500v2.js` — browser STK500v2 programmer and Intel HEX parser
-- `outputs/firmware/` — local firmware files for testing; ignored by Git
+- `outputs/firmware/` — optional local test files; ignored by Git
 - `outputs/THIRD-PARTY-NOTICES.txt` — bundled code license notices
 - `work/prototype.js` — standalone prototype application script

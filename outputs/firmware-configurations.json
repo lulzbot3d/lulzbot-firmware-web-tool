@@ -5,574 +5,645 @@
     "version": "4.13",
     "definitionsDirectory": "resources/definitions",
     "firmwareDirectory": "resources/firmware",
-    "mappingBasis": "The firmwareBuilds catalog lists each firmware file once. Active PlatformIO environments are listed first; older Cura LE firmware entries remain as legacy records. Printer configurations refer to firmware by ID.",
-    "caveat": "This catalog combines Cura LE 4.13 mappings with the supplied list of current PlatformIO build environments. Five active filenames were inferred from naming conventions and are marked filenameInferred; file availability has not been verified."
+    "mappingBasis": "Each firmwareBuild lists one firmware image. file is the absolute path on firmwareBaseUrl. Active PlatformIO environments are listed first; older Cura LE firmware entries remain as legacy records. Printer configurations refer to firmware by ID.",
+    "caveat": "The catalog was matched against the live firmware.lulzbot.com directory listing. Two catalog filenames were not found there at the time of matching and are marked availableOnFirmwareServer false.",
+    "firmwareBaseUrl": "https://firmware.lulzbot.com/"
   },
   "firmwareBuilds": [
     {
       "id": "mini2_galaxy",
       "environment": "Mini2_Galaxy",
-      "file": "Mini2/Marlin_Mini2_Galaxy_2.1.3.0.48_29556655fa.hex",
+      "file": "/Mini_2/Galaxy/Marlin_Mini2_Galaxy_2.1.3.0.48_29556655fa.hex",
       "format": "hex",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "mini2_universal",
       "environment": "Mini2_Universal",
-      "file": "Mini2/Marlin_Mini2_Universal_2.1.3.0.48_29556655fa.hex",
+      "file": "/Mini_2/Universal/Marlin_Mini2_Universal_2.1.3.0.48_29556655fa.hex",
       "format": "hex",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "sidekick289_galaxy",
       "environment": "SideKick289_Galaxy",
-      "file": "SideKick_289/Marlin_SideKick289_Galaxy_2.1.3.0.48_29556655fa.hex",
+      "file": "/SideKick/289/Galaxy/Marlin_SideKick289_Galaxy_2.1.3.0.48_29556655fa.hex",
       "format": "hex",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "sidekick289_universal",
       "environment": "SideKick289_Universal",
-      "file": "SideKick_289/Marlin_SideKick289_Universal_2.1.3.0.48_29556655fa.hex",
+      "file": "/SideKick/289/Universal/Marlin_SideKick289_Universal_2.1.3.0.48_29556655fa.hex",
       "format": "hex",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "sidekick747_galaxy",
       "environment": "SideKick747_Galaxy",
-      "file": "SideKick_747/Marlin_SideKick747_Galaxy_2.1.3.0.48_29556655fa.hex",
+      "file": "/SideKick/747/Galaxy/Marlin_SideKick747_Galaxy_2.1.3.0.48_29556655fa.hex",
       "format": "hex",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "sidekick747_universal",
       "environment": "SideKick747_Universal",
-      "file": "SideKick_747/Marlin_SideKick747_Universal_2.1.3.0.48_29556655fa.hex",
+      "file": "/SideKick/747/Universal/Marlin_SideKick747_Universal_2.1.3.0.48_29556655fa.hex",
       "format": "hex",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "taz8_galaxy",
       "environment": "TAZ8_Galaxy",
-      "file": "TAZ8/Marlin_TAZ8_Galaxy_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_8/Galaxy/Marlin_TAZ8_Galaxy_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "taz8_galaxy_dual",
       "environment": "TAZ8_Galaxy_Dual",
-      "file": "TAZ8/Marlin_TAZ8_Galaxy_Dual_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_8/Galaxy_Dual/Marlin_TAZ8_Galaxy_Dual_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "taz8_longbed_galaxy",
       "environment": "TAZ8_LongBed_Galaxy",
-      "file": "TAZ8_LongBed/Marlin_TAZ8_LongBed_Galaxy_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_8/LongBed_Galaxy/Marlin_TAZ8_LongBed_Galaxy_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": false
+      "presentInCuraInstall": false,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "taz8_longbed_galaxy_dual",
       "environment": "TAZ8_LongBed_Galaxy_Dual",
-      "file": "TAZ8_LongBed/Marlin_TAZ8_LongBed_Galaxy_Dual_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_8/LongBed_Galaxy_Dual/Marlin_TAZ8_LongBed_Galaxy_Dual_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
       "presentInCuraInstall": false,
-      "filenameInferred": true
+      "filenameInferred": true,
+      "availableOnFirmwareServer": false
     },
     {
       "id": "taz8xt_galaxy",
       "environment": "TAZ8XT_Galaxy",
-      "file": "TAZ8XT/Marlin_TAZ8XT_Galaxy_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_8/XT_Galaxy/Marlin_TAZ8XT_Galaxy_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "taz8xt_galaxy_dual",
       "environment": "TAZ8XT_Galaxy_Dual",
-      "file": "TAZ8XT/Marlin_TAZ8XT_Galaxy_Dual_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_8/XT_Galaxy_Dual/Marlin_TAZ8XT_Galaxy_Dual_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "taz8xt_longbed_galaxy",
       "environment": "TAZ8XT_LongBed_Galaxy",
-      "file": "TAZ8XT_LongBed/Marlin_TAZ8XT_LongBed_Galaxy_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_8/XT_LongBed_Galaxy/Marlin_TAZ8XT_LongBed_Galaxy_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
       "presentInCuraInstall": false,
-      "filenameInferred": true
+      "filenameInferred": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "taz8xt_longbed_galaxy_dual",
       "environment": "TAZ8XT_LongBed_Galaxy_Dual",
-      "file": "TAZ8XT_LongBed/Marlin_TAZ8XT_LongBed_Galaxy_Dual_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_8/XT_LongBed_Galaxy_Dual/Marlin_TAZ8XT_LongBed_Galaxy_Dual_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
       "presentInCuraInstall": false,
-      "filenameInferred": true
+      "filenameInferred": true,
+      "availableOnFirmwareServer": false
     },
     {
       "id": "tazpro_galaxy",
       "environment": "TAZPro_Galaxy",
-      "file": "Pro/Marlin_TAZPro_Galaxy_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_Pro/Galaxy/Marlin_TAZPro_Galaxy_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "tazpro_galaxy_bltouch",
       "environment": "TAZPro_Galaxy_BLTouch",
-      "file": "Pro/Marlin_TAZPro_Galaxy_BLTouch_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_Pro/Galaxy_BLTouch/Marlin_TAZPro_Galaxy_BLTouch_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48-BLTouch",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "tazpro_galaxy_dual",
       "environment": "TAZPro_Galaxy_Dual",
-      "file": "Pro/Marlin_TAZPro_Galaxy_Dual_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_Pro/Galaxy_Dual/Marlin_TAZPro_Galaxy_Dual_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "tazpro_universal",
       "environment": "TAZPro_Universal",
-      "file": "Pro/Marlin_TAZPro_Universal_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_Pro/Universal/Marlin_TAZPro_Universal_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "tazpro_universal_bltouch",
       "environment": "TAZPro_Universal_BLTouch",
-      "file": "Pro/Marlin_TAZPro_Universal_BLTouch_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_Pro/Universal_BLTouch/Marlin_TAZPro_Universal_BLTouch_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48-BLTouch",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "tazpro_universal_dual",
       "environment": "TAZPro_Universal_Dual",
-      "file": "Pro/Marlin_TAZPro_Universal_Dual_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_Pro/Universal_Dual/Marlin_TAZPro_Universal_Dual_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "tazpro_longbed_galaxy",
       "environment": "TAZPro_LongBed_Galaxy",
-      "file": "Pro_LongBed/Marlin_TAZPro_LongBed_Galaxy_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_Pro/LongBed_Galaxy/Marlin_TAZPro_LongBed_Galaxy_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "tazpro_longbed_universal",
       "environment": "TAZPro_LongBed_Universal",
-      "file": "Pro_LongBed/Marlin_TAZPro_LongBed_Universal_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_Pro/LongBed_Universal/Marlin_TAZPro_LongBed_Universal_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "tazpro_longbedv2_galaxy",
       "environment": "TAZPro_LongBedv2_Galaxy",
-      "file": "Pro_LongBed_v2/Marlin_TAZPro_LongBedv2_Galaxy_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_Pro/LongBedv2_Galaxy/Marlin_TAZPro_LongBedv2_Galaxy_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "tazproxt_galaxy",
       "environment": "TAZProXT_Galaxy",
-      "file": "Pro_XT/Marlin_TAZProXT_Galaxy_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_Pro/XT_Galaxy/Marlin_TAZProXT_Galaxy_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "tazproxt_galaxy_bltouch",
       "environment": "TAZProXT_Galaxy_BLTouch",
-      "file": "Pro_XT/Marlin_TAZProXT_Galaxy_BLTouch_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_Pro/XT_Galaxy_BLTouch/Marlin_TAZProXT_Galaxy_BLTouch_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48-BLTouch",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "tazproxt_galaxy_dual",
       "environment": "TAZProXT_Galaxy_Dual",
-      "file": "Pro_XT/Marlin_TAZProXT_Galaxy_Dual_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_Pro/XT_Galaxy_Dual/Marlin_TAZProXT_Galaxy_Dual_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "tazproxt_universal",
       "environment": "TAZProXT_Universal",
-      "file": "Pro_XT/Marlin_TAZProXT_Universal_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_Pro/XT_Universal/Marlin_TAZProXT_Universal_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "tazproxt_universal_bltouch",
       "environment": "TAZProXT_Universal_BLTouch",
-      "file": "Pro_XT/Marlin_TAZProXT_Universal_BLTouch_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_Pro/XT_Universal_BLTouch/Marlin_TAZProXT_Universal_BLTouch_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48-BLTouch",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "tazproxt_universal_dual",
       "environment": "TAZProXT_Universal_Dual",
-      "file": "Pro_XT/Marlin_TAZProXT_Universal_Dual_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_Pro/XT_Universal_Dual/Marlin_TAZProXT_Universal_Dual_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "tazproxt_longbed_galaxy",
       "environment": "TAZProXT_LongBed_Galaxy",
-      "file": "Pro_XT_LongBed/Marlin_TAZProXT_LongBed_Galaxy_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_Pro/XT_LongBed_Galaxy/Marlin_TAZProXT_LongBed_Galaxy_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
       "presentInCuraInstall": false,
-      "filenameInferred": true
+      "filenameInferred": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "tazproxt_longbed_universal",
       "environment": "TAZProXT_LongBed_Universal",
-      "file": "Pro_XT_LongBed/Marlin_TAZProXT_LongBed_Universal_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_Pro/XT_LongBed_Universal/Marlin_TAZProXT_LongBed_Universal_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
       "presentInCuraInstall": false,
-      "filenameInferred": true
+      "filenameInferred": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "tazproxt_longbedv2_galaxy",
       "environment": "TAZProXT_LongBedv2_Galaxy",
-      "file": "Pro_XT_LongBed_v2/Marlin_TAZProXT_LongBedv2_Galaxy_2.1.3.0.48_29556655fa.bin",
+      "file": "/TAZ_Pro/XT_LongBedv2_Galaxy/Marlin_TAZProXT_LongBedv2_Galaxy_2.1.3.0.48_29556655fa.bin",
       "format": "bin",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "workhorse_galaxy",
       "environment": "Workhorse_Galaxy",
-      "file": "Workhorse/Marlin_Workhorse_Galaxy_2.1.3.0.48_29556655fa.hex",
+      "file": "/Workhorse/Galaxy/Marlin_Workhorse_Galaxy_2.1.3.0.48_29556655fa.hex",
       "format": "hex",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "workhorse_universal",
       "environment": "Workhorse_Universal",
-      "file": "Workhorse/Marlin_Workhorse_Universal_2.1.3.0.48_29556655fa.hex",
+      "file": "/Workhorse/Universal/Marlin_Workhorse_Universal_2.1.3.0.48_29556655fa.hex",
       "format": "hex",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "workhorse2_galaxy",
       "environment": "Workhorse2_Galaxy",
-      "file": "Workhorse2/Marlin_Workhorse2_Galaxy_2.1.3.0.48_29556655fa.hex",
+      "file": "/Workhorse_2/Galaxy/Marlin_Workhorse2_Galaxy_2.1.3.0.48_29556655fa.hex",
       "format": "hex",
       "version": "2.1.3.0.48",
-      "presentInCuraInstall": true
+      "presentInCuraInstall": true,
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_mini_marlin_minilcd_singleextruder_2_0_0_144_aded3b617_hex",
-      "file": "Mini/Marlin_MiniLCD_SingleExtruder_2.0.0.144_aded3b617.hex",
+      "file": "/Mini_1/LCD/Single_Extruder/Marlin_MiniLCD_SingleExtruder_2.0.0.144_aded3b617.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_mini_marlin_mini_singleextruder_2_0_0_144_aded3b617_hex",
-      "file": "Mini/Marlin_Mini_SingleExtruder_2.0.0.144_aded3b617.hex",
+      "file": "/Mini_1/No_LCD/Single_Extruder/Marlin_Mini_SingleExtruder_2.0.0.144_aded3b617.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_mini_marlin_minilcd_m175_2_0_0_144_1_8c651988_hex",
-      "file": "Mini/Marlin_MiniLCD_M175_2.0.0.144.1_8c651988.hex",
+      "file": "/Mini_1/LCD/M175/Marlin_MiniLCD_M175_2.0.0.144.1_8c651988.hex",
       "format": "hex",
       "version": "2.0.0.144.1-LCD",
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_mini_marlin_mini_m175_2_0_0_144_1_8c651988_hex",
-      "file": "Mini/Marlin_Mini_M175_2.0.0.144.1_8c651988.hex",
+      "file": "/Mini_1/No_LCD/M175/Marlin_Mini_M175_2.0.0.144.1_8c651988.hex",
       "format": "hex",
       "version": "2.0.0.144.1",
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_mini_marlin_minilcd_singleextruderaerov2_2_0_0_144_aded3b617_hex",
-      "file": "Mini/Marlin_MiniLCD_SingleExtruderAeroV2_2.0.0.144_aded3b617.hex",
+      "file": "/Mini_1/LCD/SE/Marlin_MiniLCD_SingleExtruderAeroV2_2.0.0.144_aded3b617.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_mini_marlin_mini_singleextruderaerov2_2_0_0_144_aded3b617_hex",
-      "file": "Mini/Marlin_Mini_SingleExtruderAeroV2_2.0.0.144_aded3b617.hex",
+      "file": "/Mini_1/No_LCD/SE/Marlin_Mini_SingleExtruderAeroV2_2.0.0.144_aded3b617.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_mini_marlin_minilcd_aerostruder_2_0_0_144_aded3b617_hex",
-      "file": "Mini/Marlin_MiniLCD_Aerostruder_2.0.0.144_aded3b617.hex",
+      "file": "/Mini_1/LCD/Aerostruder/Marlin_MiniLCD_Aerostruder_2.0.0.144_aded3b617.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_mini_marlin_mini_aerostruder_2_0_0_144_aded3b617_hex",
-      "file": "Mini/Marlin_Mini_Aerostruder_2.0.0.144_aded3b617.hex",
+      "file": "/Mini_1/No_LCD/Aerostruder/Marlin_Mini_Aerostruder_2.0.0.144_aded3b617.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_mini_marlin_minilcd_hardenedsteel_2_0_0_144_aded3b617_hex",
-      "file": "Mini/Marlin_MiniLCD_HardenedSteel_2.0.0.144_aded3b617.hex",
+      "file": "/Mini_1/LCD/HS/Marlin_MiniLCD_HardenedSteel_2.0.0.144_aded3b617.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_mini_marlin_mini_hardenedsteel_2_0_0_144_aded3b617_hex",
-      "file": "Mini/Marlin_Mini_HardenedSteel_2.0.0.144_aded3b617.hex",
+      "file": "/Mini_1/No_LCD/HS/Marlin_Mini_HardenedSteel_2.0.0.144_aded3b617.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_mini_marlin_minilcd_hardenedsteelplus_2_0_0_144_aded3b617_hex",
-      "file": "Mini/Marlin_MiniLCD_HardenedSteelPlus_2.0.0.144_aded3b617.hex",
+      "file": "/Mini_1/LCD/HSPlus/Marlin_MiniLCD_HardenedSteelPlus_2.0.0.144_aded3b617.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_mini_marlin_mini_hardenedsteelplus_2_0_0_144_aded3b617_hex",
-      "file": "Mini/Marlin_Mini_HardenedSteelPlus_2.0.0.144_aded3b617.hex",
+      "file": "/Mini_1/No_LCD/HSPlus/Marlin_Mini_HardenedSteelPlus_2.0.0.144_aded3b617.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_mini_marlin_minilcd_smalllayer_2_0_0_144_aded3b617_hex",
-      "file": "Mini/Marlin_MiniLCD_SmallLayer_2.0.0.144_aded3b617.hex",
+      "file": "/Mini_1/LCD/SL/Marlin_MiniLCD_SmallLayer_2.0.0.144_aded3b617.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_mini_marlin_mini_smalllayer_2_0_0_144_aded3b617_hex",
-      "file": "Mini/Marlin_Mini_SmallLayer_2.0.0.144_aded3b617.hex",
+      "file": "/Mini_1/No_LCD/SL/Marlin_Mini_SmallLayer_2.0.0.144_aded3b617.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_mini_marlin_minilcd_flexystruder_2_0_0_144_aded3b617_hex",
-      "file": "Mini/Marlin_MiniLCD_Flexystruder_2.0.0.144_aded3b617.hex",
+      "file": "/Mini_1/LCD/Flexystruder/Marlin_MiniLCD_Flexystruder_2.0.0.144_aded3b617.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_mini_marlin_mini_flexystruder_2_0_0_144_aded3b617_hex",
-      "file": "Mini/Marlin_Mini_Flexystruder_2.0.0.144_aded3b617.hex",
+      "file": "/Mini_1/No_LCD/Flexystruder/Marlin_Mini_Flexystruder_2.0.0.144_aded3b617.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_taz5_marlin_taz5_flexydually_1_1_9_34_5f9c029d1_hex",
-      "file": "TAZ5/Marlin_TAZ5_FlexyDually_1.1.9.34_5f9c029d1.hex",
+      "file": "/TAZ_5/FlexyDually/Marlin_TAZ5_FlexyDually_1.1.9.34_5f9c029d1.hex",
       "format": "hex",
       "version": "1.1.9.34",
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_taz5_marlin_taz5_hardenedsteel_1_1_9_34_5f9c029d1_hex",
-      "file": "TAZ5/Marlin_TAZ5_HardenedSteel_1.1.9.34_5f9c029d1.hex",
+      "file": "/TAZ_5/HS/Marlin_TAZ5_HardenedSteel_1.1.9.34_5f9c029d1.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_taz5_marlin_taz5_dualextruderv3_1_1_9_34_5f9c029d1_hex",
-      "file": "TAZ5/Marlin_TAZ5_DualExtruderV3_1.1.9.34_5f9c029d1.hex",
+      "file": "/TAZ_5/DualExtruderV3/Marlin_TAZ5_DualExtruderV3_1.1.9.34_5f9c029d1.hex",
       "format": "hex",
       "version": "1.1.9.34",
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_taz5_marlin_taz5_smalllayer_1_1_9_34_5f9c029d1_hex",
-      "file": "TAZ5/Marlin_TAZ5_SmallLayer_1.1.9.34_5f9c029d1.hex",
+      "file": "/TAZ_5/SL/Marlin_TAZ5_SmallLayer_1.1.9.34_5f9c029d1.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_taz5_marlin_taz5_hardenedsteelplus_1_1_9_34_5f9c029d1_hex",
-      "file": "TAZ5/Marlin_TAZ5_HardenedSteelPlus_1.1.9.34_5f9c029d1.hex",
+      "file": "/TAZ_5/HSPlus/Marlin_TAZ5_HardenedSteelPlus_1.1.9.34_5f9c029d1.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_taz5_marlin_taz5_m175_2_0_0_144_1_ffaa466_hex",
-      "file": "TAZ5/Marlin_TAZ5_M175_2.0.0.144.1_ffaa466.hex",
+      "file": "/TAZ_5/M175v1/Marlin_TAZ5_M175_2.0.0.144.1_ffaa466.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_taz5_marlin_taz5_singleextruderaerov2_1_1_9_34_5f9c029d1_hex",
-      "file": "TAZ5/Marlin_TAZ5_SingleExtruderAeroV2_1.1.9.34_5f9c029d1.hex",
+      "file": "/TAZ_5/SE/Marlin_TAZ5_SingleExtruderAeroV2_1.1.9.34_5f9c029d1.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_taz5_marlin_taz5_moarstruder_1_1_9_34_5f9c029d1_hex",
-      "file": "TAZ5/Marlin_TAZ5_Moarstruder_1.1.9.34_5f9c029d1.hex",
+      "file": "/TAZ_5/MOARstruder/Marlin_TAZ5_Moarstruder_1.1.9.34_5f9c029d1.hex",
       "format": "hex",
       "version": "1.1.9.34",
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_taz5_marlin_taz5_flexystruder_1_1_9_34_5f9c029d1_hex",
-      "file": "TAZ5/Marlin_TAZ5_Flexystruder_1.1.9.34_5f9c029d1.hex",
+      "file": "/TAZ_5/Flexystruder/Marlin_TAZ5_Flexystruder_1.1.9.34_5f9c029d1.hex",
       "format": "hex",
       "version": "1.1.9.34",
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_taz5_marlin_taz5_singleextruder_1_1_9_34_5f9c029d1_hex",
-      "file": "TAZ5/Marlin_TAZ5_SingleExtruder_1.1.9.34_5f9c029d1.hex",
+      "file": "/TAZ_5/Single_Extruder/Marlin_TAZ5_SingleExtruder_1.1.9.34_5f9c029d1.hex",
       "format": "hex",
       "version": null,
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_taz5_marlin_taz5_dualextruderv2_1_1_9_34_5f9c029d1_hex",
-      "file": "TAZ5/Marlin_TAZ5_DualExtruderV2_1.1.9.34_5f9c029d1.hex",
+      "file": "/TAZ_5/DualExtruderV2/Marlin_TAZ5_DualExtruderV2_1.1.9.34_5f9c029d1.hex",
       "format": "hex",
       "version": "1.1.9.34",
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_taz6_marlin_taz6_dualextruderv2_1_1_9_34_5f9c029d1_hex",
-      "file": "TAZ6/Marlin_TAZ6_DualExtruderV2_1.1.9.34_5f9c029d1.hex",
+      "file": "/TAZ_6/DualExtruderV2/Marlin_TAZ6_DualExtruderV2_1.1.9.34_5f9c029d1.hex",
       "format": "hex",
       "version": "1.1.9.34",
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_taz6_marlin_taz6_dualextruderv3_1_1_9_34_5f9c029d1_hex",
-      "file": "TAZ6/Marlin_TAZ6_DualExtruderV3_1.1.9.34_5f9c029d1.hex",
+      "file": "/TAZ_6/DualExtruderV3/Marlin_TAZ6_DualExtruderV3_1.1.9.34_5f9c029d1.hex",
       "format": "hex",
       "version": "1.1.9.34",
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_taz6_marlin_taz6_flexystruder_1_1_9_34_5f9c029d1_hex",
-      "file": "TAZ6/Marlin_TAZ6_Flexystruder_1.1.9.34_5f9c029d1.hex",
+      "file": "/TAZ_6/Flexystruder/Marlin_TAZ6_Flexystruder_1.1.9.34_5f9c029d1.hex",
       "format": "hex",
       "version": "1.1.9.34",
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_taz6_marlin_taz6_aerostruder_1_1_9_34_5f9c029d1_hex",
-      "file": "TAZ6/Marlin_TAZ6_Aerostruder_1.1.9.34_5f9c029d1.hex",
+      "file": "/TAZ_6/Aerostruder/Marlin_TAZ6_Aerostruder_1.1.9.34_5f9c029d1.hex",
       "format": "hex",
       "version": "1.1.9.34",
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_taz6_marlin_taz6_moarstruder_1_1_9_34_5f9c029d1_hex",
-      "file": "TAZ6/Marlin_TAZ6_Moarstruder_1.1.9.34_5f9c029d1.hex",
+      "file": "/TAZ_6/MOARstruder/Marlin_TAZ6_Moarstruder_1.1.9.34_5f9c029d1.hex",
       "format": "hex",
       "version": "1.1.9.34",
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_taz6_marlin_taz6_flexydually_1_1_9_34_5f9c029d1_hex",
-      "file": "TAZ6/Marlin_TAZ6_FlexyDually_1.1.9.34_5f9c029d1.hex",
+      "file": "/TAZ_6/FlexyDually/Marlin_TAZ6_FlexyDually_1.1.9.34_5f9c029d1.hex",
       "format": "hex",
       "version": "1.1.9.34",
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_taz6_marlin_taz6_universal_2_0_9_0_13_80a6628_hex",
-      "file": "TAZ6/Marlin_TAZ6_Universal_2.0.9.0.13_80a6628.hex",
+      "file": "/TAZ_6/Universal/Marlin_TAZ6_Universal_2.0.9.0.13_80a6628.hex",
       "format": "hex",
       "version": "2.0.9.0.13",
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     },
     {
       "id": "legacy_bio_marlin_bio_singleextruder_2_0_0_176_hex",
-      "file": "Bio/Marlin_Bio_2.0.0.176.hex",
+      "file": "/Bio/Marlin_Bio_SingleExtruder_2.0.0.176.hex",
       "format": "hex",
       "version": "2.0.0.176",
       "presentInCuraInstall": true,
-      "status": "legacy"
+      "status": "legacy",
+      "availableOnFirmwareServer": true
     }
   ],
   "printers": [

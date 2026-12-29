@@ -508,8 +508,8 @@
           This operation erases existing firmware. Use a firmware image for the
           exact printer and configuration. This page supports
           <code>.bin</code> firmware files for the LulzBot TAZ Pro and TAZ 8,
-          and <code>.hex</code> firmware files for the LulzBot Mini 1, Mini 2, SideKick,
-          Workhorse, and Workhorse 2.
+          and <code>.hex</code> firmware files for the LulzBot TAZ 5, TAZ 6, Mini 1, 
+          Mini 2, SideKick, Workhorse, and Workhorse 2.
           <span class="settings-warning">
             Warning: Updating may reset certain machine settings. Please note
             down any settings you might want later, such as Z-offset, backlash
@@ -547,9 +547,6 @@
                   type="file"
                   accept=".bin,.hex,application/octet-stream,text/plain"
                 />
-              </div>
-              <div class="help">
-                The selected firmware is loaded into your browser. This page does not upload it to a server.
               </div>
             </div>
           </div>
@@ -670,9 +667,6 @@
             </p>
           </section>
         </aside>
-      </div>
-      <div class="foot">
-        Firmware is read in your browser · Web Serial support required
       </div>
     </main>
     <script src="bossa-bundle.js"></script>
@@ -910,8 +904,14 @@
         selectedFirmwareSource = source;
         $("ack").checked = false;
         $("filename").textContent = file ? file.name : "No file selected";
+        const sourceLabel =
+          source === "catalog"
+            ? "Printer selection · "
+            : source === "catalog-local"
+              ? "Printer selection · local test copy · "
+              : "This PC · ";
         $("filesize").textContent = file
-          ? `${source === "catalog" ? "Printer selection · " : "This PC · "}${(file.size / 1024).toFixed(1)} KB · ${file.size.toLocaleString()} bytes`
+          ? `${sourceLabel}${(file.size / 1024).toFixed(1)} KB · ${file.size.toLocaleString()} bytes`
           : "Choose firmware online or from this PC";
         if (file && !firmwareType) {
           file = null;
@@ -971,24 +971,50 @@
         if (!selection || selection.type !== "lulzbot-firmware-selection") return;
         try {
           const firmwareUrl = new URL(selection.url);
-          const localFirmwareRoot = new URL("firmware/", location.href);
+          const firmwareRoot = new URL("https://firmware.lulzbot.com/");
           const validFilename = /^[A-Za-z0-9_.-]+\.(bin|hex)$/i.test(selection.fileName || "");
           if (
             !validFilename
-            || firmwareUrl.origin !== location.origin
-            || !firmwareUrl.pathname.startsWith(localFirmwareRoot.pathname)
+            || firmwareUrl.origin !== firmwareRoot.origin
+            || !firmwareUrl.pathname.startsWith("/")
+            || !firmwareUrl.pathname.endsWith(`/${selection.fileName}`)
           ) {
-            throw new Error("The selector returned an invalid local firmware reference.");
+            throw new Error("The selector returned an invalid firmware.lulzbot.com reference.");
           }
           say("Loading the selected firmware into your browser…");
-          const response = await fetch(firmwareUrl.href, { cache: "no-store" });
+          let response;
+          let source = "catalog";
+          try {
+            response = await fetch(firmwareUrl.href, { cache: "no-store" });
+          } catch (remoteError) {
+            const localTestUrl = new URL(
+              `firmware/${encodeURIComponent(selection.fileName)}`,
+              location.href,
+            );
+            try {
+              response = await fetch(localTestUrl.href, { cache: "no-store" });
+            } catch (localError) {
+              throw new Error(
+                `Could not load ${selection.fileName} from firmware.lulzbot.com. The browser may be blocking cross-origin access; this host must allow the flasher's origin. No local test copy could be loaded.`,
+              );
+            }
+            if (!response.ok) {
+              throw new Error(
+                `Could not load ${selection.fileName} from firmware.lulzbot.com, and no local test copy was found (HTTP ${response.status}).`,
+              );
+            }
+            source = "catalog-local";
+            log(
+              `Firmware host blocked the browser fetch; using local test copy: ${selection.fileName}`,
+            );
+          }
           if (!response.ok) {
-            throw new Error(`Could not load ${selection.fileName} from the local firmware folder (HTTP ${response.status}).`);
+            throw new Error(`Could not load ${selection.fileName} from firmware.lulzbot.com (HTTP ${response.status}).`);
           }
           const blob = await response.blob();
           await selectFirmwareFile(
             new File([blob], selection.fileName, { type: "application/octet-stream" }),
-            "catalog",
+            source,
           );
           if (file) log(`Selected from firmware catalog: ${selection.fileName}`);
         } catch (error) {
